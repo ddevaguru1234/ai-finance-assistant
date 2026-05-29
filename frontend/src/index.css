@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* High-End Glassmorphism Styles */
+  .glass-card {
+    background: rgba(18, 26, 46, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+  }
+
+  .glass-panel {
+    background: rgba(11, 15, 25, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-panel-light {
+    background: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  /* Neon Glowing Borders & Text */
+  .neon-border {
+    border: 1px solid rgba(79, 70, 229, 0.3);
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.15), inset 0 0 10px rgba(79, 70, 229, 0.05);
+  }
+
+  .neon-border-accent {
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.15), inset 0 0 10px rgba(6, 182, 212, 0.05);
+  }
+
+  .neon-text-primary {
+    text-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
+  }
+
+  .neon-text-accent {
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+  }
+
+  /* Premium Glowing Buttons */
+  .btn-primary-glow {
+    @apply relative overflow-hidden bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-medium py-2.5 px-5 rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(99,102,241,0.6)] active:scale-95;
+  }
+
+  .btn-accent-glow {
+    @apply relative overflow-hidden bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-medium py-2.5 px-5 rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.6)] active:scale-95;
+  }
+}
+
+/* Custom premium scrollbar for lists & logs */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Custom loader spinner animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
